@@ -52,7 +52,7 @@ ACCESS_KEY=ваш_секретный_ключ
   export KEY_ID=ваш_ключ_доступа
   export ACCESS_KEY=ваш_секретный_ключ
   jupyter lab
-  ```
+```
 
 ## Запуск API
 Команда `docker compose up --build` запускает оба сервиса: сначала train обучает модель, затем api на порту 8000 и загружает готовую модель из volume
