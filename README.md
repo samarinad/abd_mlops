@@ -24,6 +24,8 @@
 - compose.yaml — сервис train и общий volume model_data
 - requirements.txt — зависимости
 - .env.example - пример ключей
+- app.py — FastAPI-приложение, POST /predict
+- Dockerfile.api — образ для API
 
 ## Настройка S3
 Ключи передаются через переменные окружения:
@@ -51,3 +53,19 @@ ACCESS_KEY=ваш_секретный_ключ
   export ACCESS_KEY=ваш_секретный_ключ
   jupyter lab
   ```
+
+## Запуск API
+Команда `docker compose up --build` запускает оба сервиса: сначала train обучает модель, затем api на порту 8000 и загружает готовую модель из volume
+
+Пример запроса:
+
+```
+curl -X POST http://localhost:8000/predict \
+  -H "Content-Type: application/json" \
+  -d '{"latitude": 51.43, "longitude": -0.16, "accommodates": 2, "bathrooms": 1, "bedrooms": 1, "beds": 1, "minimum_nights": 1, "neighbourhood_cleansed": "Wandsworth", "property_type": "Entire serviced apartment", "room_type": "Entire home/apt"}'
+```
+
+Ответ: `{"predicted_price": 141.40660000000003}`
+
+Поля `bathrooms`, `bedrooms`, `beds`, `minimum_nights` необязательные
+Остановка: `docker compose down`
