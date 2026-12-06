@@ -3,3 +3,6 @@ __pycache__/
 .env
 *.pkl
 .DS_Store
+secretkeys.py
+.venv/
+venv/
