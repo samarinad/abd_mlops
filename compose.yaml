@@ -1,0 +1,17 @@
+services:
+  train:
+    build:
+      context: .
+      dockerfile: Dockerfile.train
+    environment:
+      - S3_ENDPOINT_URL=https://storage.yandexcloud.net
+      - S3_BUCKET=mlops26-course-bucket
+      - S3_KEY=prepared/train.csv
+      - KEY_ID=${KEY_ID}
+      - ACCESS_KEY=${ACCESS_KEY}
+      - MODEL_PATH=/app/data/model.pkl
+    volumes:
+      - model_data:/app/data
+
+volumes:
+  model_data:
