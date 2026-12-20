@@ -6,3 +6,7 @@ __pycache__/
 secretkeys.py
 .venv/
 venv/
+mlflow.db
+mlruns/
+mlartifacts/
+.pytest_cache/
